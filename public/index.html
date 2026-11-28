@@ -1,5 +1,6 @@
 <title>組み立てTCG デモ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: 作業台。上に敵、下に自分、右にログ。スキルは3色のパーツ(条件=青 / 対象=緑 / 効果=朱)としてキャラに組み付く */
@@ -76,14 +77,14 @@ h1 span{color:var(--eff)}
 .mid span{min-width:0;flex:1 1 200px}
 
 /* unit */
-.unit{width:156px;flex:none;display:flex;flex-direction:column;gap:5px;padding:8px;background:var(--panel);border:2px solid var(--line);border-radius:12px;position:relative}
+.unit{width:176px;flex:none;display:flex;flex-direction:column;gap:5px;padding:8px;background:var(--panel);border:2px solid var(--line);border-radius:12px;position:relative}
 .unit.foe{border-color:color-mix(in srgb,var(--foe) 45%,var(--line))}
 .unit.mine{cursor:pointer}
 .unit.sel{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 22%,transparent)}
 .unit.ready{box-shadow:inset 0 -4px 0 var(--good)}
 .unit.sel.ready{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 22%,transparent),inset 0 -4px 0 var(--good)}
 .unit.targetable{cursor:crosshair;border-color:var(--eff);animation:pulse 1s infinite}
-.u-head{display:flex;align-items:center;gap:6px;min-width:0}
+.u-head{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;min-width:0}.u-tags{display:flex;flex:none;gap:3px;white-space:nowrap}.u-tags .ctag{margin-left:0}
 .cost{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--font-disp);font-size:13px;line-height:1}
 .u-name{font-weight:900;font-size:14px;min-width:0;overflow-wrap:anywhere;line-height:1.2}
 .u-stats{display:flex;gap:12px;font-family:var(--font-disp);font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -240,7 +241,7 @@ h1 span{color:var(--eff)}
 .hand{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
 .hhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .hrow{display:flex;gap:8px;flex-wrap:wrap}
-.hcard{width:138px;display:flex;flex-direction:column;gap:4px;padding:7px;border-radius:10px;background:var(--panel2);border:2px solid var(--line)}
+.hcard{width:156px;display:flex;flex-direction:column;gap:4px;padding:7px;border-radius:10px;background:var(--panel2);border:2px solid var(--line)}
 .hcard.click,.scard.click{cursor:pointer}
 .hcard.sel{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 22%,transparent)}
 .hcard .u-stats{font-size:17px}
@@ -397,7 +398,195 @@ body.fx-lite .unit.fx-lunge{animation:none}
 .unit.st-lock{box-shadow:inset 0 0 0 2px #8A94A6,inset 0 0 14px rgba(120,134,160,.55)}.unit.st-lock .tag.st{background:#8A94A6;color:#fff}.unit.fx-moved{animation:movedGlow 1s ease-out 1;outline:2px solid rgba(255,190,40,.85);outline-offset:1px}.unit.mine{touch-action:pan-y}.unit.dragging{z-index:60;opacity:.92;cursor:grabbing;transition:none!important;box-shadow:0 10px 24px rgba(0,0,0,.35)}body.fx-lite .unit.fx-moved{animation:none}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5322d;box-shadow:0 0 0 2px var(--bg,#fff);margin-left:6px;vertical-align:middle}#tNews{position:absolute;top:12px;right:12px;z-index:5}#tNews .dot{position:absolute;top:-3px;right:-3px;margin:0}#news .sheet{max-height:86vh;overflow:auto}.nitem{border-bottom:1px solid rgba(128,128,128,.3)}.nhead{display:flex;width:100%;gap:8px;align-items:center;text-align:left;background:none;border:0;padding:10px 2px;font:inherit;color:inherit;cursor:pointer}.nhead .ndate{font-size:12px;opacity:.65;white-space:nowrap}.nbody{white-space:pre-wrap;font-size:14px;line-height:1.7;padding:0 2px 10px}.ngrant{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 2px 12px;font-size:13px}.nnone{opacity:.7}
 .pdot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;background:#9aa0a6}.pdot.p2{background:#2fb344}.pdot.p1{background:#f0ad00}.fr-leg{font-size:11px;opacity:.75;margin:0 0 4px}.fr-leg .pdot{width:8px;height:8px;margin:0 3px 0 8px}.fr-leg .pdot:first-child{margin-left:0}#toasts{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}.toast{background:rgba(30,30,30,.92);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;max-width:min(320px,86vw);box-shadow:0 2px 10px rgba(0,0,0,.35);animation:toastin .2s ease-out}@keyframes toastin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.fr-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.3)}.fr-row b{flex:1;word-break:break-all}.fr-row .btn{font-size:12px;padding:4px 10px}.fr-h{font-size:13px;margin:10px 0 2px;color:var(--muted)}.nsec{font-size:12px;color:var(--muted);margin:8px 0 2px}.nfr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.3)}.nfr span{flex:1}.nfr .btn{font-size:12px;padding:4px 10px}.nfr .end{color:var(--muted);font-size:12px}.stars{letter-spacing:1px;font-size:12px;color:#9aa3ad}.stars.r2{color:#4a8fd8}.stars.r3{color:#e0a100}.stars.r4{color:#e0457b;text-shadow:0 0 6px rgba(224,69,123,.55);font-weight:700}.gvbtn{font-size:11px;padding:2px 8px;margin-left:6px}.gv-h{font-size:13px;margin:8px 0 2px}.gvi{position:relative;cursor:default}.gvn{position:absolute;right:10px;top:8px;font-style:normal;font-weight:700}.fr-code{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:1px;user-select:all}.logbox [hidden]{display:none!important}.logtabs{display:flex;gap:4px}.logtabs button{flex:1;position:relative;font:inherit;font-size:12px;font-weight:700;padding:5px 4px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);cursor:pointer}.logtabs button.on{color:var(--ink);border-color:var(--ink)}.logtabs .dot{position:absolute;top:3px;right:6px}#chatPane{display:flex;flex-direction:column;gap:6px;min-height:0}#chatList{min-height:80px;max-height:calc(100vh - 230px)}#chatForm{display:flex;gap:4px}#chatIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#chatForm .btn{padding:4px 10px;font-size:12px}#chatMsg{margin:0;font-size:11px;min-height:0}@media (max-width:920px){#chatList{max-height:200px}}.dot[hidden]{display:none}</style>
+.fr-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.3)}.fr-row b{flex:1;word-break:break-all}.fr-row .btn{font-size:12px;padding:4px 10px}.fr-h{font-size:13px;margin:10px 0 2px;color:var(--muted)}.nsec{font-size:12px;color:var(--muted);margin:8px 0 2px}.nfr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.3)}.nfr span{flex:1}.nfr .btn{font-size:12px;padding:4px 10px}.nfr .end{color:var(--muted);font-size:12px}.stars{letter-spacing:1px;font-size:12px;color:#9aa3ad}.stars.r2{color:#4a8fd8}.stars.r3{color:#e0a100}.stars.r4{color:#e0457b;text-shadow:0 0 6px rgba(224,69,123,.55);font-weight:700}.gvbtn{font-size:11px;padding:2px 8px;margin-left:6px}.gv-h{font-size:13px;margin:8px 0 2px}.gvi{position:relative;cursor:default}.gvn{position:absolute;right:10px;top:8px;font-style:normal;font-weight:700}.fr-code{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:1px;user-select:all}.logbox [hidden]{display:none!important}.logtabs{display:flex;gap:4px}.logtabs button{flex:1;position:relative;font:inherit;font-size:12px;font-weight:700;padding:5px 4px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);cursor:pointer}.logtabs button.on{color:var(--ink);border-color:var(--ink)}.logtabs .dot{position:absolute;top:3px;right:6px}#chatPane{display:flex;flex-direction:column;gap:6px;min-height:0}#chatList{min-height:80px;max-height:calc(100vh - 230px)}#chatForm{display:flex;gap:4px}#chatIn{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#chatForm .btn{padding:4px 10px;font-size:12px}#chatMsg{margin:0;font-size:11px;min-height:0}@media (max-width:920px){#chatList{max-height:200px}}.dot[hidden]{display:none}/* ===== スマホ対応(2026-11-22) ===== */
+.rotate-hint,#btnLog{display:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){
+  .btn,.deckbtn,.pickitem,[data-act="hand"]{touch-action:manipulation}
+  .btn{min-height:44px}
+  input,select,textarea{font-size:16px}
+}
+/* --- 小さい画面(幅700px以下): 共通 --- */
+@media (max-width:700px){
+  body{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  .overlay{padding:8px}
+  .sheet{padding:14px 14px;max-height:92dvh}
+  .btns{flex-wrap:wrap}.btns .btn{flex:1 1 140px}
+  .titlebox .menu button,.menubtn{min-height:60px}
+}
+/* --- 縦持ちのとき(全画面): 横向きを促す --- */
+@media (orientation:portrait) and (max-width:700px){
+  body:not(.norot) .rotate-hint{display:flex}
+}
+.rotate-hint{position:fixed;inset:0;z-index:900;background:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
+.rotate-hint .ri{font-size:56px;line-height:1;animation:rot 2.4s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+.rotate-hint p{margin:0;font-weight:700;font-size:16px}.rotate-hint small{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.rotate-hint .ri{animation:none}}
+/* --- スマホ横持ち: 対戦画面を1画面に収める --- */
+
+
+
+/* --- デッキ構築・タイトル(スマホ) --- */
+.dfab{display:none}
+@media (max-width:860px){
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dtab{min-height:44px;padding:8px 12px}
+  .dc-ctl button{width:44px;height:44px;font-size:20px}
+  .dcard{padding:8px}
+  .dfab{display:inline-flex;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:120;min-height:48px;padding:0 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);align-items:center}
+  #builder[hidden] .dfab{display:none}
+}
+@media (max-width:420px){.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.dc-main b{font-size:13px}}
+
+
+/* ===== ホロ(レア3以上が重複したときに出る見た目だけの違い) ===== */
+.holo{background-image:linear-gradient(115deg,rgba(255,255,255,0) 22%,rgba(255,120,200,.30) 36%,rgba(110,215,255,.34) 50%,rgba(255,235,110,.30) 64%,rgba(255,255,255,0) 78%)!important;background-size:260% 100%;background-position:120% 0;animation:holoMove 5s linear infinite;box-shadow:0 0 0 1px rgba(190,120,255,.55),0 0 10px rgba(130,190,255,.45)}
+.unit.holo,.hcard.holo{border-color:#b983ff}
+@keyframes holoMove{to{background-position:-120% 0}}
+.gcard.hologet{animation:holoMove 3.2s linear infinite,holoPulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px rgba(190,120,255,.8),0 0 22px rgba(255,150,220,.7)}
+@keyframes holoPulse{50%{box-shadow:0 0 0 2px rgba(110,215,255,.9),0 0 34px rgba(255,235,110,.85)}}
+.dc-holo{display:flex;align-items:center;gap:6px;font-size:12px;color:#7a4fc0}
+.dc-holo button{min-width:32px;min-height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+@media (prefers-reduced-motion:reduce){.holo,.gcard.hologet{animation:none}}
+
+
+/* ===== スマホ横持ち対戦 v2: 場を広く、手札は下の帯、操作パネルは場の右 ===== */
+
+
+/* 横持ち調整 */
+
+
+
+
+
+
+
+
+/* 場のカードにもスキル3行を出す(色=条件/対象/効果)。状態タグは統計行の右に寄せて縦を節約 */
+
+
+
+
+
+.unitbar.insp{border-color:color-mix(in srgb,var(--foe) 45%,var(--line))}
+
+/* ---- 精査で見つけた欠点の修正 ---- */
+
+
+
+
+/* 横持ち: 実機のブラウザバーを引いた低い画面(高さ320〜375px)でも全部見えるように */
+
+
+
+
+/* 横持ち: 「ターン終了」帯を場の間から外し、右端のレールにする(縦を稼ぎ、ボタンも大きくする) */
+
+
+
+
+/* 状態タグが多いユニット/手札でも、スキル行(plate)を押し下げて見切れさせない: タグは横1列で切る */
+
+
+/* ターン終了レール: 暗い帯ではなくボタンだけを目立たせる */
+
+
+
+
+
+
+/* 攻撃先を選ぶ間は右の操作パネルを畳んで、相手の場を広く見せる */
+
+
+
+/* ターン終了ボタンは暗色ベタで目立たせる(帯を廃したため) / 手札の状態タグは小さくして能力値に重ならないように */
+
+
+/* ===== スマホ横持ち: パソコン版レイアウトを縮小表示(JSがviewport幅を固定し body.pcv を付ける) ===== */
+body.pcv .btn{min-height:34px}
+body.pcv #btnLog{display:none}
+body.pcv .logbox{position:sticky;top:6px;height:calc(100vh - 54px);height:calc(100dvh - 54px);max-height:none}
+body.pcv.pcs .logbox{height:calc(100vh - 26px);height:calc(100dvh - 26px)}
+body.pcv .logbox ol{flex:1 1 0;min-height:0;max-height:none}
+body.pcv #chatPane{flex:1 1 0;min-height:0}
+body.pcv #chatList{flex:1 1 0;min-height:0;max-height:none}
+/* 対人戦ではログとチャットを切り替えず、同時に見せる */
+body.pcv .logbox:has(#logTabs:not([hidden])) #logTabs{display:none}
+body.pcv .logbox:has(#logTabs:not([hidden])) #log[hidden],
+body.pcv .logbox:has(#logTabs:not([hidden])) #chatPane[hidden]{display:flex!important}
+body.pcv .logbox:has(#logTabs:not([hidden])) #log{flex:1 1 0;min-height:0}
+/* タイトルは2×2に並べて、スクロールなしで全部見えるように */
+body.pcv .titlebox{max-width:760px;gap:8px}
+body.pcv .ttl{font-size:46px}
+body.pcv .tsub{margin:0}
+body.pcv .tbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0}
+/* ===== スマホ横持ち(PC表示の縮小): 余白を詰めて、操作しやすさに回す ===== */
+body.pcv{padding-block:4px 10px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+body.pcv .app{max-width:none;gap:5px}
+body.pcv .layout{grid-template-columns:minmax(0,1fr) 236px;gap:8px}
+body.pcv.pcf .layout{grid-template-columns:minmax(0,1fr) 220px}
+body.pcv .board{gap:5px}
+/* 見出し */
+body.pcv h1{font-size:19px}
+body.pcv .top{gap:6px 10px}
+body.pcv .turnchip{padding:2px 9px;font-size:12px}
+body.pcv .topbtns{gap:6px}
+body.pcv .topbtns .btn{min-height:32px;padding:3px 10px;font-size:13px}
+/* ステータス帯 */
+body.pcv .status{padding:3px 10px;gap:3px 12px;border-radius:10px}
+body.pcv .who{min-width:2.6em;font-size:12px}
+body.pcv .life{padding:0 6px}
+body.pcv .life b{font-size:24px}
+body.pcv .cost-meter{gap:1px;font-size:11px}
+body.pcv .chips{gap:1px 9px;font-size:11px}
+body.pcv .abil{padding:2px 7px;font-size:11px}
+body.pcv .abil .btn{min-height:28px;padding:1px 9px;font-size:12px}
+body.pcv .chips .btn{min-height:28px;padding:1px 9px;font-size:12px}
+/* 場 */
+body.pcv .fields{padding:5px;gap:4px;border-radius:10px;background-size:18px 18px}
+body.pcv .frow{min-height:36px;gap:6px}
+body.pcv .unit{width:148px;padding:4px 5px;gap:3px;border-radius:9px}
+body.pcv .u-stats{font-size:18px;gap:10px}
+body.pcv .u-name{font-size:13px}
+body.pcv .plate{padding:2px 5px;gap:4px}
+body.pcv .mid{min-height:34px;padding:2px 8px 2px 12px;font-size:13px;border-radius:8px}
+body.pcv .mid .btn{min-height:34px;padding:2px 14px}
+/* 操作パネル・組み立て */
+body.pcv .unitbar,body.pcv .builder,body.pcv .drawpanel{padding:5px 10px;gap:5px;border-radius:10px}
+body.pcv .builder:not(:has(.bchar)){display:none}
+body.pcv .bchar,body.pcv .slot{padding:4px 8px}
+/* 手札: 幅いっぱいに並べる */
+body.pcv .hand{padding:5px 8px;gap:5px;border-radius:10px}
+body.pcv .hhead{font-size:12px}
+body.pcv .hand>div>h3{display:none}
+body.pcv .hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:5px;margin-top:0!important}
+body.pcv .hcard{width:auto;padding:4px 5px;gap:3px;border-radius:9px}
+body.pcv .hcard .u-stats{font-size:16px}
+body.pcv .skills{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body.pcv .sgroup{gap:3px}
+body.pcv .sgroup .list{gap:4px;min-height:0}
+body.pcv .scard{padding:4px 8px}
+/* ログ/チャット */
+body.pcv .logbox{padding:6px 9px;gap:4px;border-radius:10px}
+body.pcv .unit{width:auto;flex:1 1 148px;max-width:236px}
+body.pcv .plate b{font-size:9px}
+body.pcv .plate em{font-size:8px;padding:0 2px}
+body.pcv .cost-meter{flex:0 1 112px;min-width:80px}
+body.pcv .abil{font-size:10.5px;padding:2px 6px}
+body.pcv .status{gap:3px 9px}
+/* 浮いた縦の余白は、文字と押す場所を大きくするのに使う */
+body.pcv .u-state:empty{display:none}
+body.pcv .status.mine .chips .c-gr{display:none}
+body.pcv .u-name{font-size:15px}
+body.pcv .plate{font-size:13px;padding:3px 6px}
+body.pcv .hcard .u-name{font-size:14.5px}
+body.pcv .mid{min-height:46px;font-size:14px}
+body.pcv .mid .btn{min-height:40px;padding:2px 18px;font-size:15px}
+body.pcv .scard{padding:6px 10px;font-size:13px;min-height:34px}
+body.pcv .abil .btn,body.pcv .chips .btn{min-height:30px}
+body.pcv .logbox ol{font-size:13px}
+</style>
 
 <div class="app">
   <header class="top">
@@ -406,6 +595,7 @@ body.fx-lite .unit.fx-lunge{animation:none}
     <div class="topbtns">
       <button class="btn" id="btnSpeed">速度:ふつう</button><button class="btn" id="btnFx">演出:通常</button>
       <button class="btn" id="btnWatch">CPU同士を観戦</button>
+      <button class="btn" id="btnLog">ログ</button>
       <button class="btn" id="btnRules">ルール</button>
       <button class="btn" id="btnNew">タイトルへ</button>
     </div>
@@ -415,10 +605,11 @@ body.fx-lite .unit.fx-lunge{animation:none}
     <aside class="logbox"><h2 id="logH">ログ</h2><div class="logtabs" id="logTabs" hidden><button type="button" id="tabLog" class="on">ログ</button><button type="button" id="tabChat">チャット<i class="dot" id="chatDot" hidden></i></button></div><ol id="log"></ol><div id="chatPane" hidden><ol id="chatList"></ol><form id="chatForm" autocomplete="off"><input id="chatIn" maxlength="100" placeholder="メッセージ(100文字まで)"><button class="btn" type="submit">送信</button></form><p class="tmsg" id="chatMsg"></p></div></aside>
   </div>
 </div>
+<div class="rotate-hint" id="rotateHint" role="alertdialog" aria-label="画面の向き"><div class="ri" aria-hidden="true">📱</div><p>スマートフォンを横向きにしてください</p><small>このゲームは横向きで遊びます</small><button class="btn" id="rotateGo">このまま続ける</button></div>
 <div class="fxlayer" id="fx"></div>
 
 <div class="overlay solid" id="title" hidden><button class="btn" id="tNews">お知らせ<i class="dot" id="tNewsDot" hidden></i></button><div class="titlebox"><h1 class="ttl">組み立て<span>TCG</span></h1><p class="tsub">キャラに「条件・対象・効果」を組み付けて戦うカードゲーム</p><div class="tbtns"><button class="tbtn" id="tDeck"><b>デッキ構築</b><span>カードを選んで、能力といっしょに保存する</span></button><button class="tbtn" id="tCpu"><b>CPU戦</b><span>作ったデッキで、CPUと対戦する</span></button><button class="tbtn" id="tGacha"><b>ガチャ</b><span>カードパックを開ける</span></button><button class="tbtn" id="tPvp"><b>対人戦</b><span>ルームコードで友達と対戦(オンライン版のみ)</span></button></div><div class="tmini"><button class="btn" id="tWatch">CPU同士を観戦</button><button class="btn" id="tStats">戦績</button><button class="btn" id="tRules">ルール</button><button class="btn" id="tPub" hidden>公開デッキ</button><button class="btn" id="tFriends" hidden>フレンド</button><button class="btn" id="tAcct" hidden>アカウント</button></div><p class="tmsg" id="titleMsg"></p></div></div>
-<div class="overlay solid" id="builder" hidden><div class="dsheet"><div class="dhead"><h2>デッキ構築</h2><button class="btn" id="dBack">タイトルへ</button></div><div class="dbody"><section class="dcat" id="dCat"></section><aside class="dside" id="dSide"></aside></div></div></div>
+<div class="overlay solid" id="builder" hidden><button class="btn dfab" id="dFab" type="button">↓ デッキの中身へ</button><div class="dsheet"><div class="dhead"><h2>デッキ構築</h2><button class="btn" id="dBack">タイトルへ</button></div><div class="dbody"><section class="dcat" id="dCat"></section><aside class="dside" id="dSide"></aside></div></div></div>
 <div class="overlay solid" id="gacha" hidden><div id="gachaBox"></div></div>
 <div class="overlay" id="lobby" hidden><div class="sheet" role="dialog"><h2>対人戦</h2><div id="lbMenu"><label class="lbl" id="lbNameRow">名前<input id="lbName" maxlength="16" value="プレイヤー"></label><div class="btns"><button class="btn primary" id="lbCreate">ルームを作る</button></div><label class="lbl">ルームコードで参加<input id="lbInput" maxlength="6" placeholder="ABCDE" autocapitalize="characters"></label><div class="btns"><button class="btn" id="lbJoin">参加する</button></div></div><div id="lbWait" hidden><p>このコードを相手に伝えてください。</p><p class="lbcode" id="lbCode"></p><p>相手の参加を待っています…</p><div class="btns"><button class="btn" id="lbFriend" hidden>フレンドに転送</button></div></div><p class="tmsg" id="lbMsg"></p><div class="btns"><button class="btn" id="lbBack">戻る</button></div></div></div>
 <div class="overlay" id="stats" hidden><div class="sheet" role="dialog"><h2>戦績</h2><div id="stBody"></div><div class="btns"><button class="btn" id="stReset">記録を消す</button><button class="btn primary" id="stClose">閉じる</button></div></div></div>
@@ -479,7 +670,7 @@ body.fx-lite .unit.fx-lunge{animation:none}
       <li><b>守護</b>:相手の基本攻撃は、守護を持つカードにしか向けられない。</li>
       <li><b>装甲N</b>:攻撃のダメージがN減る(毒・1ダメージ・直接ダメージには無効)。</li>
       <li><b>反撃</b>:基本攻撃を受けて生き残ったら、攻撃元にATK分を返す。</li>
-      <li><b>連撃</b>:1ターンに基本攻撃を2回。</li><li><b>超連撃</b>:1ターンに基本攻撃を3回。</li>
+      <li><b>連撃</b>:1ターンに基本攻撃を2回。</li><li><b>超連撃</b>:1ターンに基本攻撃を3回。</li><li><b>マリガン</b>:最初の手札を引いたあと、1回だけ全部山に戻して同じ枚数を引き直せます(制限時間60秒・時間切れはキープ)。</li><li><b>ホロ</b>:ガチャでレア3以上のカードが重複して出たとき、20%で見た目が光るホロ版になります(性能は同じ)。デッキ構築で使う枚数を選べます。</li>
       <li>スキル枠が自由な大型キャラもいる。</li>
     </ul>
     <h3>デッキ</h3>
@@ -834,7 +1025,7 @@ function beastCrit(u){if(!u||G.p[u.owner].unity!=='b'||!(rnd()<0.10))return 0;po
 function buildDecks(P,deck){
   P.unity=deck?unityTag(deck.chars):null;
   if(deck){
-    const cs=[];Object.entries(deck.chars).forEach(([k,n])=>{const c=CHAR_BY[k];for(let i=0;i<n;i++)cs.push(Object.assign({uid:++uidc,kind:'char',enterTurn:-1},c));});
+    const cs=[];const hl=holoOf(deck);Object.entries(deck.chars).forEach(([k,n])=>{const c=CHAR_BY[k];for(let i=0;i<n;i++)cs.push(Object.assign({uid:++uidc,kind:'char',enterTurn:-1},c,i<(hl[k]||0)&&rare(c)>=3?{holo:true}:{}));});
     P.cdeck=shuffle(cs);
     const sk2=[];Object.entries(deck.skills).forEach(([id,n])=>{const [t,k]=id.split('.');for(let i=0;i<n;i++)sk2.push({uid:++uidc,kind:'skill',type:t,key:k});});
     P.sdeck=arrangeSkills(sk2);return;
@@ -1657,6 +1848,35 @@ async function turn(idx){
   {const P=G.p[idx];if(P.peeked){P.peeked=false;P.foreLock=null;P.abU.foresight=G.turn;P.abTurn=G.turn;log('👁 '+sname(idx)+'は予知の眼を使わずにターンを終えた(使用済み扱い)。',idx===ME?'me':'foe');}}
   await handLimit(idx);
 }
+/* ---------- マリガン(最初の手札を、1回だけ全部戻して同じ枚数を引き直せる) ---------- */
+let MULL=true;const MULL_SEC=60;
+const cpuMullWant=i=>{const ch=G.p[i].hand.filter(c=>c.kind==='char').length;return ch<2||ch>4;};
+async function humanMull(){
+  const P=G.p[ME],n=P.hand.length,ch=P.hand.filter(c=>c.kind==='char').map(c=>c.name),sk=P.hand.filter(c=>c.kind==='skill').map(c=>SK[c.type][c.key].name);
+  const base='最初の手札 キャラ('+ch.length+'):'+(ch.join('、')||'なし')+' / スキル('+sk.length+'):'+(sk.join('、')||'なし')+'。全部山に戻して同じ枚数を引き直せます(1回だけ)。';
+  let left=MULL_SEC;const sub=()=>base+' 残り'+left+'秒(時間切れはキープ)';
+  const pr=openPick('手札を引き直しますか?',sub(),[{html:'<b>このままキープ</b>'},{html:'<b>全部戻して引き直す</b><small>'+n+'枚をシャッフルして引き直します</small>'}],false);
+  const tm=setInterval(()=>{left--;const el=$('pickSub');if(el)el.textContent=sub();if(left<=0){clearInterval(tm);const b=$('pickList').querySelector('[data-i="0"]');if(b)b.click();}},1000);
+  const v=await pr;clearInterval(tm);return v===1;
+}
+async function mulliganPhase(){
+  const want={};
+  for(const i of [ME,1-ME]){
+    const md=seatMode(i);
+    if(md==='ui'){want[i]=await humanMull();netSend(i,{t:'mull',redo:want[i]});}
+    else if(md==='cpu'){want[i]=cpuMullWant(i);netSend(i,{t:'mull',redo:want[i]});}
+    else{const m=await netRecv('mull');want[i]=!!m.redo;}
+  }
+  for(const i of [0,1]){
+    const P=G.p[i],n=P.hand.length,w=i===ME?'me':'foe';
+    if(!want[i]){log(sname(i)+'は最初の手札をキープした。',w);continue;}
+    log('🔄 '+sname(i)+'は最初の手札'+n+'枚を全部戻して引き直す。',w);
+    P.hand.forEach(c=>(c.kind==='char'?P.cdeck:P.sdeck).push(c));P.hand=[];
+    P.cdeck=shuffle(P.cdeck);P.sdeck=arrangeSkills(P.sdeck);
+    render();await drawPhase(i,n);
+  }
+  G.phase='wait';render();
+}
 async function startGame(auto,opts){
   opts=opts||{};const dk=opts.decks||[];
   init(auto,opts.decks,opts);G.lv=opts.lv;G.pub=opts.pub||null;G.myDeck=dk[ME]||null;if(!HEADLESS){$('result').hidden=true;$('pick').hidden=true;$('title').hidden=true;$('builder').hidden=true;}render();
@@ -1674,6 +1894,7 @@ async function startGame(auto,opts){
     }
     }
     for(const i of [ME,1-ME])await drawPhase(i,6);
+    if(MULL&&!G.over)await mulliganPhase();
     G.first=rnd()<0.5?0:1;
     log('先攻は'+sname(G.first)+'。','sys');logUnity();render();await wait(700);
     let cur=G.first;
@@ -2042,7 +2263,9 @@ async function cpuMainFor(idx){
 }
 
 /* ---------- render ---------- */
+const SHOCK2=[['帯電させる','敵全員を帯電させる(適応のカードは帯電しない)。'],['1ダメージを与える','敵全員に1ダメージを与える。']];
 function plate(t,key,fixed){
+  if(t==='eff'&&key==='shock')return SHOCK2.map((x,i)=>'<div class="plate eff" title="'+x[1]+'(専用スキル:効果'+(i+1)+')"><b>効果'+(i+1)+'</b><span>'+x[0]+'</span>'+(fixed?'<em>固定</em>':'')+'</div>').join('');
   return '<div class="plate '+t+'" title="'+DESC[t][key]+'"><b>'+TLABEL[t]+'</b><span>'+SK[t][key].name+'</span>'+(fixed?'<em>固定</em>':'')+'</div>';
 }
 function kwTags(c){
@@ -2055,7 +2278,7 @@ function unitHTML(u,side){
   const key='u'+u.uid,foe=side===1;
   const targetable=(UI.prompt&&UI.prompt.keys.has(key))||(UI.mode==='attack'&&foe&&!UI.prompt&&basicPool(FOE()).includes(u));
   const ready=!foe&&G.phase==='main'&&canBasicAttack(u);
-  const cls=['unit',foe?'foe':'mine',UI.selUnit===u?'sel':'',targetable?'targetable':'',ready?'ready':'',fxClass(key),u.shield?'st-shield':'',u.poison>0?'st-poison':'',G.turn<=u.frozenTurn?'st-frozen':'',silenced(u)?'st-silence':'',burned(u)?'st-burn':'',charged(u)?'st-charge':'',isLocked(u)?'st-lock':''].join(' ');
+  const cls=['unit',u.char.holo?'holo':'',foe?'foe':'mine',UI.selUnit===u?'sel':'',targetable?'targetable':'',ready?'ready':'',fxClass(key),u.shield?'st-shield':'',u.poison>0?'st-poison':'',G.turn<=u.frozenTurn?'st-frozen':'',silenced(u)?'st-silence':'',burned(u)?'st-burn':'',charged(u)?'st-charge':'',isLocked(u)?'st-lock':''].join(' ');
   const tags=[],A=atkOf(u);
   tags.push(kwTags(u.char));
   if(u.shield)tags.push('<span class="tag st">盾</span>');
@@ -2069,7 +2292,7 @@ function unitHTML(u,side){
   else if(u.atkTurn===G.turn&&!ready)tags.push('<span class="tag">攻撃済み</span>');
   else if(ready)tags.push('<span class="tag go">攻撃できる</span>');
   return '<div class="'+cls+'" data-act="unit" data-id="'+u.uid+'" data-side="'+side+'" data-key="'+key+'" role="button" tabindex="0" style="'+fxStyle(key)+'">'
-    +'<div class="u-head"><span class="cost">'+ucost(u)+'</span><span class="u-name">'+u.char.name+'</span>'+tagBadge(u.char)+'</div>'
+    +'<div class="u-head"><span class="cost">'+ucost(u)+'</span><span class="u-name">'+u.char.name+'</span><span class="u-tags">'+tagBadge(u.char)+'</span></div>'
     +'<div class="u-stats"><span class="'+(A>u.char.atk?'buffed':(A<u.char.atk?'debuffed':''))+'"><i>ATK</i>'+A+'</span><span><i>HP</i>'+Math.max(u.hp,0)+'<small>/'+u.maxHp+'</small></span></div>'
     +'<div class="hpbar"><span style="width:'+Math.max(0,u.hp/u.maxHp*100)+'%"></span></div>'
     +TYPES.map(t=>plate(t,u.slots[t].key,u.slots[t].fixed)).join('')
@@ -2102,7 +2325,7 @@ function statusHTML(i){
     +'<div class="who">'+sname(i)+'</div>'
     +'<div class="life '+(P.life<=5?'low':'')+' '+(tg?'targetable':'')+' '+fxClass('P'+i)+'" data-act="player" data-id="'+i+'" data-key="P'+i+'" style="'+fxStyle('P'+i)+'"'+(tg?' role="button" tabindex="0"':'')+'><i>LIFE</i><b>'+Math.max(P.life,0)+'</b></div>'
     +'<div class="cost-meter"><span>場のコスト <b>'+used+'</b> / '+capOf(i)+'</span><div class="track"><i style="width:'+Math.min(100,used/capOf(i)*100)+'%"></i></div></div>'
-    +abilHTML(i)+sweepHTML(i)+'<div class="chips">'+(P.unity?'<span class="unity t-'+P.unity+'" title="'+UNITY_TXT[P.unity]+'">✨'+TAGNAME[P.unity]+'統一</span>':'')+'<span>手札 <b>'+P.hand.length+'</b></span><span>キャラ山 <b>'+P.cdeck.length+'</b></span><span>スキル山 <b>'+P.sdeck.length+'</b></span><span>墓地 キャラ<b>'+P.cgrave.length+'</b> / スキル<b>'+P.sgrave.length+'</b></span>'+(i===ME&&!G.auto?'<button class="btn gvbtn" data-act="grave">墓地を見る</button>':'')+'</div>'
+    +abilHTML(i)+sweepHTML(i)+'<div class="chips">'+(P.unity?'<span class="unity t-'+P.unity+'" title="'+UNITY_TXT[P.unity]+'">✨'+TAGNAME[P.unity]+'統一</span>':'')+'<span class="c-hand">手札 <b>'+P.hand.length+'</b></span><span class="c-cd">キャラ山 <b>'+P.cdeck.length+'</b></span><span class="c-sd">スキル山 <b>'+P.sdeck.length+'</b></span><span class="c-gr">墓地 キャラ<b>'+P.cgrave.length+'</b> / スキル<b>'+P.sgrave.length+'</b></span>'+(i===ME&&!G.auto?'<button class="btn gvbtn" data-act="grave">墓地を見る</button>':'')+'</div>'
     +'</section>';
 }
 function midHTML(){
@@ -2137,6 +2360,11 @@ function unitBarHTML(){
   return '<div class="unitbar"><div class="sentence"><b>'+u.char.name+'</b>　'+readSkill(u.slots.cond.key,u.slots.targ.key,u.slots.eff.key)+'</div>'
     +'<div class="btns"><button class="btn" data-act="attack"'+(atkOk?'':' disabled')+'>攻撃する</button><button class="btn" data-act="sac"'+(can&&!isLocked(u)?'':' disabled')+'>墓地に送る</button>'+(()=>{const f=G.p[ME].field,i=f.indexOf(u);return '<button class="btn" data-act="mvl"'+(can&&i>0&&canSwap(u,f[i-1])?'':' disabled')+'>◀ 左と入れ替え</button><button class="btn" data-act="mvr"'+(can&&i>=0&&i<f.length-1&&canSwap(u,f[i+1])?'':' disabled')+'>右と入れ替え ▶</button>';})()+'</div>'
     +(why?'<p class="why">'+why+'</p>':'')+'</div>';
+}
+function inspectHTML(){
+  const u=UI.inspect;if(!u)return '';
+  if(!u.alive||UI.prompt||UI.selUnit){UI.inspect=null;return '';}
+  return '<div class="unitbar insp"><div class="sentence"><b>'+u.char.name+'</b>(相手)　'+readSkill(u.slots.cond.key,u.slots.targ.key,u.slots.eff.key)+'</div><p class="why">もう一度タップで閉じる</p></div>';
 }
 function builderInfo(){
   const ch=UI.selChar;if(!ch)return null;
@@ -2188,8 +2416,8 @@ function drawHTML(){
 }
 function charCardHTML(c,click){
   const tg=!!(UI.prompt&&UI.prompt.keys.has('h'+c.uid));
-  return '<div class="hcard '+(UI.selChar===c?'sel':'')+' '+(click?'click':'')+' '+(tg?'targetable':'')+'" data-act="hand" data-id="'+c.uid+'"'+(click||tg?' role="button" tabindex="0"':'')+'>'
-    +'<div class="u-head"><span class="cost">'+Math.max(0,cardCost(c)-3*(c.costDown||0))+'</span><span class="u-name">'+c.name+'</span>'+tagBadge(c)+'</div>'
+  return '<div class="hcard '+(c.holo?'holo ':'')+(UI.selChar===c?'sel':'')+' '+(click?'click':'')+' '+(tg?'targetable':'')+'" data-act="hand" data-id="'+c.uid+'"'+(click||tg?' role="button" tabindex="0"':'')+'>'
+    +'<div class="u-head"><span class="cost">'+Math.max(0,cardCost(c)-3*(c.costDown||0))+'</span><span class="u-name">'+c.name+'</span><span class="u-tags">'+tagBadge(c)+'</span></div>'
     +'<div class="u-stats"><span><i>ATK</i>'+c.atk+'</span><span><i>HP</i>'+c.hp+'</span></div>'
     +(Object.keys(c.kw||{}).length?'<div class="u-state">'+kwTags(c)+'</div>':'')
     +TYPES.map(t=>c.fix&&c.fix[t]?plate(t,c.fix[t],true):'<div class="plate free '+t+'"><b>'+TLABEL[t]+'</b><span>〈自由〉</span></div>').join('')+'</div>';
@@ -2217,7 +2445,7 @@ function render(){
   $('turnchip').innerHTML=G.turn?('<b>ターン '+G.turn+'</b> ・ '+sname(G.cur)+'の番'):'準備中';
   $('btnWatch').textContent=G.auto?'自分で遊ぶ':'CPU同士を観戦';
   const _old={};if(UI.flip&&!HEADLESS)$('board').querySelectorAll('[data-act="unit"]').forEach(e=>{_old[e.dataset.key]=e.getBoundingClientRect();});
-  $('board').innerHTML=statusHTML(FOE())+fieldsHTML()+unitBarHTML()+statusHTML(ME)+drawHTML()+builderHTML()+handHTML();
+  $('board').innerHTML=statusHTML(FOE())+fieldsHTML()+unitBarHTML()+inspectHTML()+statusHTML(ME)+drawHTML()+builderHTML()+handHTML();
   if(UI.flip){UI.flip=false;
     $('board').querySelectorAll('[data-act="unit"]').forEach(e=>{const o=_old[e.dataset.key];if(!o||!e.animate)return;const n=e.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;
       if(Math.abs(dx)<2&&Math.abs(dy)<2)return;
@@ -2235,6 +2463,7 @@ function resolvePrompt(key){
 }
 function onUnit(uid,side){
   if(UI.prompt){resolvePrompt('u'+uid);return;}
+  if(side===1&&!UI.mode){const t=G.p[FOE()].field.find(x=>x.uid===uid);if(t){UI.inspect=UI.inspect===t?null:t;UI.selUnit=null;render();}return;}
   if(!canAct())return;
   if(UI.mode==='attack'){
     if(side!==1)return;
@@ -2244,7 +2473,7 @@ function onUnit(uid,side){
     if(t&&a&&a.alive)run(doAct(ME,atkMsg(a,{unit:t})));else render();
     return;
   }
-  if(side===0){const u=G.p[ME].field.find(x=>x.uid===uid);UI.selUnit=UI.selUnit===u?null:u;render();}
+  if(side===0){const u=G.p[ME].field.find(x=>x.uid===uid);UI.inspect=null;UI.selUnit=UI.selUnit===u?null:u;render();}
 }
 function onHand(uid){
   const P=G.p[ME],card=P.hand.find(c=>c.uid===uid);if(!card)return;
@@ -2352,7 +2581,9 @@ const maxCopies=c=>isBig(c)?1:(rare(c)===2?2:3);
 const cnt=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const BIG_MAX=3,bigCnt=o=>Object.entries(o).reduce((a,[k,n])=>a+(CHAR_BY[k]&&isBig(CHAR_BY[k])?n:0),0);
 const typeCnt=(d,t)=>Object.entries(d.skills).filter(([id])=>id.indexOf(t+'.')===0).reduce((a,[,n])=>a+n,0);
-const cloneDeck=d=>({name:d.name,chars:Object.assign({},d.chars),skills:Object.assign({},d.skills),ab:abList(d.ab)});
+const holoOf=d=>{const o={};Object.entries(d.holo||{}).forEach(([k,n])=>{const m=d.chars&&d.chars[k]|0;n=Math.min(n|0,m);if(n>0)o[k]=n;});return o;};
+const holoOwn=d=>{const o=OWN(),h=holoOf(d);if(!o)return h;Object.keys(h).forEach(k=>{const v=Math.min(h[k],(o.holo&&o.holo[k])||0);if(v>0)h[k]=v;else delete h[k];});return h;};
+const cloneDeck=d=>{const o={name:d.name,chars:Object.assign({},d.chars),skills:Object.assign({},d.skills),ab:abList(d.ab)};const h=holoOf(d);if(Object.keys(h).length)o.holo=h;return o;};
 function validateDeck(d){
   const e=[],c=cnt(d.chars),s2=cnt(d.skills);
   if(c!==DECK_C)e.push('キャラは'+DECK_C+'枚必要です(いま'+c+'枚)');
@@ -2459,7 +2690,7 @@ function newsShow(){
 /* ---------- account (オンライン版のみ。サーバーが無いときは端末内保存のまま) ---------- */
 const ACC={on:false,token:null,player:null,owned:null,synced:{},err:''};
 const AK='kumitate.auth.v1';
-const dj=d=>JSON.stringify({chars:d.chars,skills:d.skills,ab:d.ab});
+const dj=d=>JSON.stringify({chars:d.chars,skills:d.skills,ab:d.ab,holo:holoOf(d)});
 async function api(path,method,body,token){
   const h={'content-type':'application/json'};const t=token||ACC.token;if(t)h.authorization='Bearer '+t;
   const r=await fetch(path,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined});
@@ -2480,7 +2711,7 @@ async function accPull(){
     local=loadDecks().filter(d=>!names.has(d.name)&&okDeck(d));
   const merged=srv.concat(local).slice(0,MAX_SAVED);storeLocal(merged);ACC.synced={};
   srv.forEach(d=>{ACC.synced[d.name]=dj(d);});
-  for(const d of local){try{await api('/api/decks/'+encodeURIComponent(d.name),'PUT',{chars:d.chars,skills:d.skills,ab:d.ab});ACC.synced[d.name]=dj(d);}catch(e){}}
+  for(const d of local){try{await api('/api/decks/'+encodeURIComponent(d.name),'PUT',{chars:d.chars,skills:d.skills,ab:d.ab,holo:holoOwn(d)});ACC.synced[d.name]=dj(d);}catch(e){}}
 }
 let pushT=0,pushing=false;
 function accPush(a){
@@ -2489,7 +2720,7 @@ function accPush(a){
     if(pushing){accPush(memDecks);return;}pushing=true;
     try{
       const cur=memDecks,now={};cur.forEach(d=>{now[d.name]=d;});
-      for(const d of cur){if(ACC.synced[d.name]!==dj(d)){await api('/api/decks/'+encodeURIComponent(d.name),'PUT',{chars:d.chars,skills:d.skills,ab:d.ab});ACC.synced[d.name]=dj(d);}}
+      for(const d of cur){if(ACC.synced[d.name]!==dj(d)){await api('/api/decks/'+encodeURIComponent(d.name),'PUT',{chars:d.chars,skills:d.skills,ab:d.ab,holo:holoOwn(d)});ACC.synced[d.name]=dj(d);}}
       for(const n of Object.keys(ACC.synced)){if(!now[n]){await api('/api/decks/'+encodeURIComponent(n),'DELETE');delete ACC.synced[n];}}
       ACC.err='';
     }catch(e){ACC.err='サーバーへの保存に失敗しました:'+e.message;if(!HEADLESS&&$('titleMsg'))$('titleMsg').textContent=ACC.err;}
@@ -2722,7 +2953,7 @@ function edOpen(){
   $('title').hidden=true;$('builder').hidden=false;edRender();
 }
 function fixText(c){
-  const f=TYPES.filter(t=>c.fix&&c.fix[t]).map(t=>TLABEL[t]+':'+SK[t][c.fix[t]].name);
+  const f=TYPES.filter(t=>c.fix&&c.fix[t]).map(t=>c.fix[t]==='shock'&&t==='eff'?'効果1:'+SHOCK2[0][0]+' / 効果2:'+SHOCK2[1][0]:TLABEL[t]+':'+SK[t][c.fix[t]].name);
   return f.length?f.join(' / '):'固定なし';
 }
 /* 並び順用: 最初に登場したパックの番号(パックに無い基本カードは先頭) */
@@ -2735,11 +2966,12 @@ function edGridHTML(){
       const n=d.chars[c.key]||0,mx=capC(c),full=cnt(d.chars)>=DECK_C,ow=OWN(),have=ow?(ow.chars[c.key]||0):null;
       if(!edPassChar(c,have))return;shown++;
       const ev=EVO[c.key],showEv=!!(ev&&ED.evo[c.key]),f=showEv?Object.assign({},c,ev):c;
-      h+='<div class="dcard '+(n?'has':'')+(ow&&!have?' none':'')+(ev?' evoable':'')+(showEv?' evoface':'')+'"'+(ev?' data-d="evoview" data-id="'+c.key+'" title="クリックで進化前・進化後を切り替え"':'')+'><div class="dc-main"><b>'+f.name+tagBadge(f)+'</b><span class="dc-cost">'+cardCost(c)+'</span></div>'
+      const hv=ow&&ow.holo?(ow.holo[c.key]||0):0,hn=Math.min((d.holo&&d.holo[c.key])||0,n);
+      h+='<div class="dcard '+(hn?'holo ':'')+(n?'has':'')+(ow&&!have?' none':'')+(ev?' evoable':'')+(showEv?' evoface':'')+'"'+(ev?' data-d="evoview" data-id="'+c.key+'" title="クリックで進化前・進化後を切り替え"':'')+'><div class="dc-main"><b>'+f.name+tagBadge(f)+'</b><span class="dc-cost">'+cardCost(c)+'</span></div>'
         +'<div class="dc-sub"><span class="stars r'+rare(c)+'" title="レア'+rare(c)+'">'+'★'.repeat(rare(c))+'</span> ATK '+f.atk+' / HP '+f.hp+'</div>'+(ow?'<span class="own'+(have?'':' zero')+'">'+(have?'所持 '+have+'枚':'未所持')+'</span>':'')
         +'<div class="dc-fix">'+fixText(f)+'</div>'+(Object.keys(f.kw||{}).length?'<div class="u-state">'+kwTags(f)+'</div>':'')
         +(ev?'<div class="evo-hint">↻ '+(showEv?'進化後('+c.name+'に戻す)':'クリックで進化後「'+ev.name+'」を見る')+'</div>':'')
-        +'<div class="dc-ctl"><button data-d="dec" data-id="c:'+c.key+'"'+(n?'':' disabled')+'>−</button><span>'+n+'</span><button data-d="inc" data-id="c:'+c.key+'"'+(n>=mx||full||(isBig(c)&&bigCnt(d.chars)>=BIG_MAX)?' disabled':'')+'>＋</button></div></div>';
+        +'<div class="dc-ctl"><button data-d="dec" data-id="c:'+c.key+'"'+(n?'':' disabled')+'>−</button><span>'+n+'</span><button data-d="inc" data-id="c:'+c.key+'"'+(n>=mx||full||(isBig(c)&&bigCnt(d.chars)>=BIG_MAX)?' disabled':'')+'>＋</button></div>'+(hv?'<div class="dc-holo"><span>✨ホロ(所持'+hv+')</span><button data-d="hdec" data-id="'+c.key+'"'+(hn?'':' disabled')+'>−</button><span>'+hn+'</span><button data-d="hinc" data-id="'+c.key+'"'+(hn>=Math.min(n,hv)?' disabled':'')+'>＋</button></div>':'')+'</div>';
     });
   }else{
     Object.keys(SK[ED.tab]).forEach(k=>{
@@ -2799,6 +3031,10 @@ function edClick(e){
   const a=b.dataset.d,id=b.dataset.id,d=ED.d;
   if(a==='tab')ED.tab=id;
   else if(a==='evoview'){ED.evo[id]=!ED.evo[id];}
+  else if(a==='hinc'||a==='hdec'){
+    const o=OWN(),hv=o&&o.holo?(o.holo[id]||0):0,n=d.chars[id]||0,cur=(d.holo&&d.holo[id])||0,m=Math.max(0,Math.min(n,hv,cur+(a==='hinc'?1:-1)));
+    d.holo=d.holo||{};if(m>0)d.holo[id]=m;else delete d.holo[id];
+  }
   else if(a==='inc'||a==='dec'){
     const delta=a==='inc'?1:-1,[kind,key]=[id.slice(0,1),id.slice(2)];
     const o=kind==='c'?d.chars:d.skills,cap=kind==='c'?capC(CHAR_BY[key]):capS(key.split('.')[0],key.split('.')[1]),tot=kind==='c'?DECK_C:DECK_S;
@@ -2955,7 +3191,7 @@ function gaCardHTML(c,flip){
     const [t,k]=c.key.split('.');
     body='<div class="gc-top"><span class="gc-r">'+TLABEL[t]+'</span><span class="gc-cost">+'+SK[t][k].inc+'</span></div><b class="gc-name">'+SK[t][k].name+'</b><small>'+DESC[t][k]+'</small>';
   }
-  return '<div class="gcard '+(c.kind==='char'?'r'+c.rarity:'sk '+c.key.split('.')[0])+(flip?' flip':'')+'">'+(c.isNew?'<i class="gc-new">NEW</i>':'')+body+'</div>';
+  return '<div class="gcard '+(c.kind==='char'?'r'+c.rarity:'sk '+c.key.split('.')[0])+(c.holo?' holo hologet':'')+(flip?' flip':'')+'">'+(c.isNew?'<i class="gc-new">NEW</i>':'')+body+'</div>';
 }
 const fmtMs=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 let gaTimer=0,gaShown=[],gaRev=new Set();
@@ -3285,9 +3521,47 @@ async function sim(n,opt){
   }finally{HEADLESS=sv.HEADLESS;CPURANDOM=sv.CPURANDOM;LIFE=sv.LIFE;HPMULT=sv.HPMULT;speed=sv.speed;}
   return out;
 }
+/* スマホ: デッキ構築の「中身へ/一覧へ」ボタン */
+(function(){try{const F=$('dFab'),B=$('builder');if(!F||!B)return;
+  const side=()=>B.querySelector('.dside');
+  const upd=()=>{const s=side();if(!s){return;}const r=s.getBoundingClientRect();F.textContent=(r.top<innerHeight*0.6)?'↑ カード一覧へ':'↓ デッキの中身へ';};
+  B.addEventListener('scroll',upd,{passive:true});
+  F.addEventListener('click',()=>{const s=side();if(!s)return;const r=s.getBoundingClientRect();if(r.top<innerHeight*0.6)B.scrollTo({top:0,behavior:'smooth'});else s.scrollIntoView({behavior:'smooth',block:'start'});});
+  upd();
+}catch(e){}})();
+/* スマホ: ログのドロワー開閉と、縦持ちの警告を閉じる */
+(function(){try{const L=$('btnLog'),R=$('rotateGo');
+  if(L)L.addEventListener('click',()=>document.body.classList.toggle('showlog'));
+  if(R)R.addEventListener('click',()=>document.body.classList.add('norot'));
+  document.addEventListener('click',e=>{if(document.body.classList.contains('showlog')&&!e.target.closest('.logbox,#btnLog'))document.body.classList.remove('showlog');});
+}catch(e){}})();
+/* スマホ横持ち: パソコン版のレイアウト幅で描画し、画面に合わせて縮小表示する(右の欄=ログ/チャットも常時表示) */
+(function(){try{
+  const meta=document.querySelector('meta[name=viewport]');if(!meta)return;
+  const dev=Math.min(screen.width,screen.height),big=Math.max(screen.width,screen.height);
+  if(dev>520)return;                                   // スマホ以外(PC・タブレット)は何もしない
+  const BASE=meta.getAttribute('content');
+  const W=Math.round(Math.min(1200,Math.max(980,big/0.8)));   // 縮小率はおよそ0.7〜0.8になる幅
+  let on=null,tm=0;
+  const apply=()=>{
+    const land=window.matchMedia('(orientation:landscape)').matches;
+    if(land===on)return;on=land;
+    meta.setAttribute('content',land?'width='+W:BASE);
+    document.body.classList.toggle('pcv',land);
+    setTimeout(chk,400);
+  };
+  // viewport指定が効かない環境(iframe埋め込みなど)では、縮小せず実寸のまま「左=盤面/右=ログ・チャット」にする
+  const chk=()=>document.body.classList.toggle('pcf',on===true&&window.innerWidth<900);
+  const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{apply();chk();},80);};
+  // 右の欄は、ページ最上部では見出しの分だけ低くし、スクロールしたら画面いっぱいに伸ばす
+  const sc=()=>document.body.classList.toggle('pcs',window.scrollY>40);
+  window.addEventListener('scroll',sc,{passive:true});
+  window.addEventListener('resize',later);window.addEventListener('orientationchange',later);
+  apply();sc();
+}catch(e){}})();
 window.__tcg={pub:{open:pubOpen,PUBS,post:pubPostOpen,play:pubPlay,draw:pubDraw},newsx:{D:NEWSD,show:newsShow,dot:nDot},eng:{init:(a,d,o)=>init(a,d,o),makeUnit:(o,ch,pk)=>makeUnit(o,ch,pk),act:fn=>act(fn),playBody:(i,c,p)=>playBody(i,c,p),basic:(u,t)=>basicAttackBody(u,t),hit:(a,b,d,m)=>hit(a,b,d,m),evolve:u=>evolveUnit(u),canBasic:u=>canBasicAttack(u),decay:i=>decayTick(i),poison:i=>poisonTick(i),emitEnter:u=>emitEnter(u),ucost:u=>ucost(u),setHead:()=>{HEADLESS=true;speed=0;},abil:(i,k)=>abilityBody(i,k),atkOf:u=>atkOf(u),render:()=>render(),isLocked:u=>isLocked(u),canSwap:(a,b)=>canSwap(a,b),perform:(i,m)=>perform(i,m),abReady,abNext,abCan,ts:i=>emitTurnStart(i),hook:f=>{TURNHOOK=f;}},gv:{graveView},checkOver:()=>checkOver(),fr:{friendsOpen,friendsAdd,inviteSendUI,acctSaveName},news:{newsLoad,NEWSD,nDot,nGrantText,NEWS_BUILTIN},ord:{byTurn,posOf,moveUnit,setG:g=>{G=g;if(!UI)UI={flash:{}};},qpush,drainQ:()=>queue.map(q=>q.unit.name)},st:{LV1P,stRecord,stLoad,stShow,cpuDeck,STRONG,setLV:v=>{LV=v;}},bi:()=>({builderInfo,UI}),ga:{GA,PACKS,rollPack,gaOpen,gaTick,gaExcess,gaConvert,gaExchange,gaInit,starterInv,STARTER_DECK,ownErr,OWN,E_CAP,PACK_COST},recost,trace:()=>({TRACE,inbox:inbox.length,waiters:waiters.length}),acc:{ACC,accPull,storeDecks,loadDecks,api,acctRecover,rewardReport},pv:{start:pvStart,PV,leave:pvLeave},decks:{randomDeck,validateDeck,PRESETS,OLD_PRESETS,CHAR_BY},direct1:v=>{DIRECT1=v;},atklim:v=>{ATKLIM=v;},bundle:v=>{BUNDLE_SET(v);},setSpeed:v=>{speed=v;},state:()=>G,start:a=>startGame(a),sim,defs:()=>({DIST,rare,PACKS,EVO,P0ONLY,maxCopies,KWD,ABIL,AB_KEYS,AB_BUDGET,abList,CHARS,COND,TARG,EFF,DESC,SKILL_DECK,sur,cardCost,CAP,LIFE}),
-  tune:m=>{Object.keys(m).forEach(k=>{if(k==='sur'){SURV=m[k];return;}if(k==='spec_n'){SPEC_N=m[k];return;}if(k==='gp_step'){GPSTEP=m[k];return;}if(k==='gp_max'){GPMAX=m[k];return;}if(k==='gf_n'){GFN=m[k];return;}if(k==='ah_dmg'){AHDMG=m[k];return;}if(k==='burn_n'){BURN_N=m[k];return;}if(k==='charge_n'){CHARGE_N=m[k];return;}const [ty,key]=k.split('.');if(ty==='ab'){if(key.endsWith('_s'))ABIL[key.slice(0,-2)].start=m[k];else if(key.endsWith('_n'))ABIL[key.slice(0,-2)].len=m[k];else ABIL[key].cd=m[k];return;}SK[ty][key].inc=m[k];});recost();},
-  cfg:o=>{if(o.cap!==undefined)CAP=o.cap;if(o.firstdraw!==undefined)FIRSTDRAW=o.firstdraw;if(o.hp!==undefined)HPMULT=o.hp;if(o.life!==undefined)LIFE=o.life;if(o.handmax!==undefined)HANDMAX=o.handmax;if(o.atkq!==undefined)ATKQ=o.atkq;if(o.ctr!==undefined)CTR=o.ctr;if(o.untg!==undefined)UNTG=o.untg;if(o.autosw!==undefined)AUTOSW=o.autosw;if(o.catch!==undefined)CATCH=o.catch;if(o.catchn!==undefined)CATCHN=o.catchn;if(o.grace!==undefined)GRACE=o.grace;if(o.haste!==undefined)HASTE=o.haste;if(o.sweep){const w=o.sweep;if(w.on!==undefined)SWEEP_ON=w.on;if(w.t!==undefined)SWEEP_T=w.t;if(w.life!==undefined)SWEEP_LIFE=w.life;if(w.diff!==undefined)SWEEP_DIFF=w.diff;}}};
+  tune:m=>{Object.keys(m).forEach(k=>{if(k==='sur'){SURV=m[k];return;}if(k==='spec_n'){SPEC_N=m[k];return;}if(k==='mull'){MULL=!!m[k];return;}if(k==='gp_step'){GPSTEP=m[k];return;}if(k==='gp_max'){GPMAX=m[k];return;}if(k==='gf_n'){GFN=m[k];return;}if(k==='ah_dmg'){AHDMG=m[k];return;}if(k==='burn_n'){BURN_N=m[k];return;}if(k==='charge_n'){CHARGE_N=m[k];return;}const [ty,key]=k.split('.');if(ty==='ab'){if(key.endsWith('_s'))ABIL[key.slice(0,-2)].start=m[k];else if(key.endsWith('_n'))ABIL[key.slice(0,-2)].len=m[k];else ABIL[key].cd=m[k];return;}SK[ty][key].inc=m[k];});recost();},
+  cfg:o=>{if(o.cap!==undefined)CAP=o.cap;if(o.mull!==undefined)MULL=!!o.mull;if(o.firstdraw!==undefined)FIRSTDRAW=o.firstdraw;if(o.hp!==undefined)HPMULT=o.hp;if(o.life!==undefined)LIFE=o.life;if(o.handmax!==undefined)HANDMAX=o.handmax;if(o.atkq!==undefined)ATKQ=o.atkq;if(o.ctr!==undefined)CTR=o.ctr;if(o.untg!==undefined)UNTG=o.untg;if(o.autosw!==undefined)AUTOSW=o.autosw;if(o.catch!==undefined)CATCH=o.catch;if(o.catchn!==undefined)CATCHN=o.catchn;if(o.grace!==undefined)GRACE=o.grace;if(o.haste!==undefined)HASTE=o.haste;if(o.sweep){const w=o.sweep;if(w.on!==undefined)SWEEP_ON=w.on;if(w.t!==undefined)SWEEP_T=w.t;if(w.life!==undefined)SWEEP_LIFE=w.life;if(w.diff!==undefined)SWEEP_DIFF=w.diff;}}};
 if(typeof document!=='undefined'&&$('board')){initMenus();showTitle();accInit().then(()=>{if(!ACC.on&&!GA.on)gaInit();newsLoad();});}
 })();
 
