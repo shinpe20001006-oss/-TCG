@@ -70,7 +70,7 @@ h1 span{color:var(--eff)}
 .fields{display:flex;flex-direction:column;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;
   background-image:linear-gradient(color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px);
   background-size:22px 22px}
-.frow{display:flex;flex-wrap:wrap;gap:10px;min-height:210px;align-content:flex-start}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:none;margin:0 0 8px}  /* 場のユニット行(デッキ構築の絞り込み行 .fprow とは別物) */
 .empty{margin:auto;color:var(--muted);font-size:13px;text-align:center;padding:10px;background:var(--panel2);border-radius:8px}
 .mid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;min-height:46px}
 .mid.alert{background:var(--eff);color:var(--on-eff)}
@@ -905,6 +905,13 @@ const ROWS=[
   ['glacier','番兵',3,4,5,{cond:'grave'}],['scribe','書記',3,4,5,{cond:'effected'}],
   ['curse','呪い師',2,3,5,{cond:'foeturn',eff:'atkdown'}],['tide','潮読み',2,1,3,{cond:'foeenter',eff:'bounce'}],
   ['venomblade','毒使い',3,3,4,{cond:'attacks',targ:'foeone',eff:'poison'}],
+  ['lockgiant','錠前の巨像',5,5,8,{targ:'select',eff:'lock'},{endure:1}],
+  ['assault','突撃機兵',4,5,5,null],['mechheavy','重装機兵',5,4,7,null],
+  ['reactor','連鎖反応炉',2,2,4,{cond:'foeailed',targ:'enemies',eff:'ailedhit'}],
+  ['calc','演算機',2,2,3,{cond:'foeweak',targ:'topally',eff:'makeattack'}],
+  ['thunder','雷撃砲台',2,2,4,{cond:'myturn',targ:'enemies',eff:'charge'}],
+  ['extender','増設炉',2,2,3,{targ:'tagself',eff:'fortify'}],
+  ['gear','歯車',2,1,4,{cond:'attacks',targ:'topatk',eff:'swapatk'}],
   ['crown','王者の冠',11,3,5,{cond:'enter',targ:'select'},{evolve:1}],
   ['calamity','解放されし大魔獣',16,2,20,{cond:'attacked',targ:'enemies',eff:'shock'},{guard:1,adapt:1,flame:1,revive:1,special:1}]
 ];
@@ -915,7 +922,7 @@ const TAGNAME={w:'戦士',m:'魔術',b:'獣',k:'機械'};
 const TAGMAP={crown:'w',calamity:'m',levy:'w',rushord:'b',tomb:'m',taboo:'m',salute:'k',barrier:'b',peeker:'b',sealcard:'k',duelcard:'w',raider:'b',salvo:'w',twinfang:'b',mirror:'m',autocure:'k',tough:'w',sword:'w',lamp:'m',blaster:'k',chaser:'k',retaliator:'w',poisonpriest:'m',apprentice:'w',heavy:'w',general:'w',knight:'w',wounded:'w',counter:'w',maiden:'w',captain:'w',warlord:'w',valkyrie:'w',lance:'w',warking:'w',veteran:'w',elite:'w',paladin:'w',mercenary:'w',
  mage:'m',archmage:'m',medic:'m',weaken:'m',mourner:'m',priest:'m',witch:'m',frost:'m',sealer:'m',mistwitch:'m',wardgod:'m',fool:'m',undead:'m',scribe:'m',curse:'m',tide:'m',
  scout:'b',dragoon:'b',giant:'b',watch:'b',herald:'b',needle:'b',signal:'b',berserk:'b',avenger:'b',snake:'b',night:'b',thorn:'b',swift:'b',charger:'b',trainer:'b',venomblade:'b',
- shield:'k',archer:'k',bomber:'k',guardian:'k',sniper:'k',slinger:'k',smith:'k',assassin:'k',drummer:'k',bombmaker:'k',bastion:'k',ironclad:'k',sentinel:'k',plaguelord:'k',glacier:'k',ambush:'k'};
+ shield:'k',archer:'k',bomber:'k',guardian:'k',sniper:'k',slinger:'k',smith:'k',assassin:'k',drummer:'k',bombmaker:'k',bastion:'k',ironclad:'k',sentinel:'k',plaguelord:'k',glacier:'k',ambush:'k',lockgiant:'k',assault:'k',mechheavy:'k',reactor:'k',calc:'k',thunder:'k',extender:'k',gear:'k'};
 const RENAME={medic:'治癒師',weaken:'呪詛師',scribe:'魔導書記',scout:'迅狼',dragoon:'若竜',giant:'大熊',watch:'番犬',herald:'伝令鳥',needle:'針鼠',signal:'遠吠えの狼',berserk:'狂獣',avenger:'手負いの猪',snake:'毒蛇',night:'夜梟',charger:'猛牛',trainer:'猟犬',venomblade:'毒蜘蛛',
  shield:'盾機兵',archer:'連弩機',bomber:'自爆機',guardian:'守護機',sniper:'狙撃砲台',slinger:'投石機',smith:'鍛造機',assassin:'暗殺機',drummer:'戦鼓機',bombmaker:'爆弾機',plaguelord:'黒死の毒機',glacier:'番兵機',ambush:'伏せ砲台'};
 const TAG2={calamity:'b'};
@@ -1041,7 +1048,7 @@ function init(auto,decks,opts){
   queue=[];chain=new Set();logs=[];orderc=0;
   try{chatInit(!!opts.net&&!opts.bot);}catch(e){}
   G={seed:opts.seed,runId:(G?G.runId:0)+1,turn:0,cur:0,phase:'init',busy:false,over:null,auto:!!auto,net:!!opts.net,bot:!!opts.bot,oppName:opts.oppName||'',drawLeft:0,first:0,plays:[],abUses:{},p:[newPlayer(),newPlayer()]};
-  ME=opts.net?opts.me:0;UI={selChar:null,picks:{},selUnit:null,mode:null,attacker:null,prompt:null,hint:'',flash:{},drawRes:null,endRes:null,discardRes:null};
+  _asSel=null;_asBack=null;ME=opts.net?opts.me:0;UI={selChar:null,picks:{},selUnit:null,mode:null,attacker:null,prompt:null,hint:'',flash:{},drawRes:null,endRes:null,discardRes:null};
   buildDecks(G.p[0],decks&&decks[0]);buildDecks(G.p[1],decks&&decks[1]);
 }
 function logUnity(){[0,1].forEach(i=>{const t=G.p[i].unity;if(t)log('✨ '+sname(i)+'は属性統一【'+TAGNAME[t]+'統一】:'+UNITY_TXT[t],i===ME?'me':'foe');});}
@@ -2272,8 +2279,8 @@ function kwTags(c){
   return Object.keys(c.kw||{}).map(k=>'<span class="tag kw" title="'+KWD[k]+'">'+kwName(k,c.kw[k])+'</span>').join('');
 }
 const DIST=['crown','calamity'];/* 配布限定(ガチャには入らない) */
-const R1KW=['twinfang','mirror'],P0ONLY=['twinfang','mirror','autocure','tough'];/* 性質付きのレア1・2(常設パックでしか出ない) */
-const R2KW=['autocure','tough','sentinel','sword','lamp','blaster','levy','rushord','tomb','taboo','salute','barrier','peeker','sealcard','duelcard','raider','salvo'];const R4KW=['crown','calamity'];const rare=c=>R4KW.includes(c.key)?4:R1KW.includes(c.key)?1:R2KW.includes(c.key)?2:Object.keys(c.kw||{}).length?3:(c.cost>=4?2:1);
+const R1KW=['twinfang','mirror'],P0ONLY=['twinfang','mirror','tough'];/* 性質付きのレア1・2(常設パックでしか出ない) */
+const R2KW=['extender','autocure','tough','sentinel','sword','lamp','blaster','levy','rushord','tomb','taboo','salute','barrier','peeker','sealcard','duelcard','raider','salvo'];const R4KW=['crown','calamity'];const rare=c=>R4KW.includes(c.key)?4:R1KW.includes(c.key)?1:R2KW.includes(c.key)?2:Object.keys(c.kw||{}).length?3:(c.cost>=4?2:1);
 function unitHTML(u,side){
   const key='u'+u.uid,foe=side===1;
   const targetable=(UI.prompt&&UI.prompt.keys.has(key))||(UI.mode==='attack'&&foe&&!UI.prompt&&basicPool(FOE()).includes(u));
@@ -2343,9 +2350,9 @@ function midHTML(){
 function fieldsHTML(){
   const foeF=G.p[FOE()].field,myF=G.p[ME].field;
   return '<section class="fields">'
-    +'<div class="fprow">'+(foeF.length?foeF.map(u=>unitHTML(u,1)).join(''):'<p class="empty">'+sname(FOE())+'の場は空です。プレイヤーを直接攻撃できます。</p>')+'</div>'
+    +'<div class="frow">'+(foeF.length?foeF.map(u=>unitHTML(u,1)).join(''):'<p class="empty">'+sname(FOE())+'の場は空です。プレイヤーを直接攻撃できます。</p>')+'</div>'
     +midHTML()
-    +'<div class="fprow">'+(myF.length?myF.map(u=>unitHTML(u,0)).join(''):'<p class="empty">'+sname(ME)+'の場は空です。手札から組み立てて出しましょう。</p>')+'</div>'
+    +'<div class="frow">'+(myF.length?myF.map(u=>unitHTML(u,0)).join(''):'<p class="empty">'+sname(ME)+'の場は空です。手札から組み立てて出しましょう。</p>')+'</div>'
     +'</section>';
 }
 function unitBarHTML(){
@@ -2438,6 +2445,23 @@ function handHTML(){
     +'<div><h3>キャラ</h3><div class="hrow" style="margin-top:6px">'+(chars.length?chars.map(c=>charCardHTML(c,click)).join(''):'<span class="none">キャラカードがありません</span>')+'</div></div>'
     +'<div class="skills">'+TYPES.map(t=>'<div class="sgroup '+t+'"><h3>'+TLABEL[t]+'スキル</h3><div class="list">'+(sk[t].length?sk[t].map(c=>skillCardHTML(c,click)).join(''):'<span class="none">なし</span>')+'</div></div>').join('')+'</div></section>';
 }
+/* 横持ちスマホ(PC表示の縮小)用: 手札のキャラを選ぶと、組み立て欄と手札が見える位置へ自動でスクロールし、
+   選択を解除する/出し終えたら元の位置へ戻す。縮小表示の時だけ働く(PC・縦持ちは何もしない) */
+var _asSel=null,_asBack=null;
+function autoScroll(){
+  if(HEADLESS||!document.body.classList.contains('pcv'))return;
+  const sel=UI.selChar||null;
+  const go=y=>{y=Math.max(0,Math.round(y));const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    try{window.scrollTo({top:y,behavior:calm?'auto':'smooth'});}catch(e){window.scrollTo(0,y);}};
+  if(sel&&!_asSel){
+    const b=document.querySelector('.builder');
+    if(b&&b.querySelector('.bchar')){
+      const y=window.scrollY+b.getBoundingClientRect().top-4;
+      if(Math.abs(y-window.scrollY)>24){_asBack=window.scrollY;go(y);}
+    }
+  }else if(!sel&&_asSel&&_asBack!=null){go(_asBack);_asBack=null;}
+  _asSel=sel;
+}
 function render(){
   if(!G||HEADLESS)return;
   if(UI.selChar&&!G.p[ME].hand.includes(UI.selChar)){UI.selChar=null;UI.picks={};}
@@ -2453,6 +2477,7 @@ function render(){
   const ol=$('log'),near=ol.scrollHeight-ol.scrollTop-ol.clientHeight<50;
   ol.innerHTML=logs.map(l=>'<li class="'+l.cls+'">'+l.msg+'</li>').join('');
   if(near)ol.scrollTop=ol.scrollHeight;
+  autoScroll();
 }
 
 /* ---------- input ---------- */
@@ -3077,9 +3102,9 @@ function showTitle(){
 const GK='kumitate.gacha.v1',E_MS=10*60*1000,E_CAP=300,E_START=100,PACK_COST=50,PITY_N=100;
 const RVAL={1:1,2:3,3:10,4:30};
 // live=発売済み(目玉やレア3が天井交換・登録ボーナスの対象になる) / open=今引けるパック。古い弾は復刻(open:true)が来るまで引けない。
-// p4〜p6も発売済み(live/open:true)。
+// p4〜p7も発売済み(live/open:true)。第1弾は発売済み(live)のまま受付終了(open:false)。pack.r1があれば、そのパックのレア1はその一覧からだけ出る(第7弾は機械のみ)。
 const PACKS=[
- {id:'p1',name:'第1弾 槍帝降臨',art:['槍帝','降臨'],feature:'lance',r3:['warlord','valkyrie','ironclad','thorn'],r2:['archmage','dragoon','giant','sniper','assassin','bombmaker','venomblade','trainer','glacier','tide','charger'],featW:1.2,live:true,open:true,
+ {id:'p1',name:'第1弾 槍帝降臨',art:['槍帝','降臨'],feature:'lance',r3:['warlord','valkyrie','ironclad','thorn'],r2:['archmage','dragoon','giant','sniper','assassin','bombmaker','venomblade','trainer','glacier','tide','charger'],featW:1.2,live:true,open:false,
   blurb:'貫く槍が、守りを砕く。攻撃性能の高いカードが多め。'},
  {id:'p2',name:'第2弾 不落の城塞',art:['城塞','不落'],feature:'wardgod',r3:['bastion','ironclad','thorn'],r2:['general','giant','elite','priest','captain','night','veteran','paladin','mercenary','glacier','scribe','curse','sentinel'],featW:1.2,live:true,open:true,
   blurb:'倒れない護神が、盤面を支える。守りと回復のカードが多め。'},
@@ -3090,7 +3115,9 @@ const PACKS=[
  {id:'p5',name:'第5弾 死者の行進',art:['死者','行進'],feature:'undead',r3:['plaguelord','valkyrie','bastion','ironclad'],r2:['paladin','trainer','glacier','priest','captain','mercenary','curse','scribe','night','elite','drummer','sniper','blaster','chaser','retaliator','levy','rushord','tomb','taboo','salute','barrier','peeker','sealcard','duelcard','raider','salvo'],featW:1.2,live:true,open:true,
   blurb:'墓から起き上がる者たち。墓地のカードが多め。'},
  {id:'p6',name:'第6弾 適応の森',art:['適応','の森'],feature:'warking',r3:['lance','thorn','valkyrie'],r2:['mistwitch','curse','tide','scribe','glacier','venomblade','priest','giant','general','elite','drummer','archmage','sentinel','poisonpriest','chaser','retaliator','levy','rushord','tomb','taboo','salute','barrier','peeker','sealcard','duelcard','raider','salvo'],featW:1.2,live:true,open:true,
-  blurb:'どんな状態異常も効かない王。状態異常と全体効果のカードが多め。'}
+  blurb:'どんな状態異常も効かない王。状態異常と全体効果のカードが多め。'},
+ {id:'p7',name:'第7弾 鋼鉄の軍勢',art:['鋼鉄','軍勢'],feature:'lockgiant',r3:['bastion','ironclad','plaguelord'],r2:['sniper','assassin','drummer','bombmaker','sentinel','blaster','chaser','salute','sealcard','glacier','autocure','assault','mechheavy','reactor','calc','thunder','extender','gear'],r1:['shield','archer','bomber','guardian','slinger','ambush','smith'],featW:1.2,live:true,open:true,
+  blurb:'錠前が、盤面を縛りつける。機械のカードだけが出る、型にはまれば強いパック。'}
 ];
 /* 常設パック: 他の弾の目玉(レア3)を除く、発売済みの全カードが出る。目玉はなし */
 {const feats=new Set(PACKS.map(p=>p.feature)),live=PACKS.filter(p=>p.live),u=a=>[...new Set(a)];
@@ -3137,7 +3164,7 @@ const OWN=()=>ACC.on?ACC.owned:(GA.on?GA.s.inv:null);
 const SKILL_IDS=[].concat(...TYPES.map(t=>Object.keys(SK[t]).map(k=>t+'.'+k)));
 function rollPack(pack,rng){
   rng=rng||Math.random;
-  const r1=CHARS.filter(c=>rare(c)===1&&(pack.id==='p0'||!P0ONLY.includes(c.key))),r2=pack.r2.map(k=>CHAR_BY[k]),r3=pack.r3.concat(pack.feature?[pack.feature]:[]).map(k=>CHAR_BY[k]);
+  const r1=pack.r1?pack.r1.map(k=>CHAR_BY[k]):CHARS.filter(c=>rare(c)===1&&(pack.id==='p0'||!P0ONLY.includes(c.key))),r2=pack.r2.map(k=>CHAR_BY[k]),r3=pack.r3.concat(pack.feature?[pack.feature]:[]).map(k=>CHAR_BY[k]);
   const pick=a=>a[Math.floor(rng()*a.length)];
   const char=(p2,p3)=>{
     const x=rng();
@@ -3216,7 +3243,7 @@ function gaRender(){
     h+='<section class="ga-pack"><div class="ga-pk"><div class="pk-art"><b>'+pack.art[0]+'</b><span>'+pack.art[1]+'</span></div><div><h3>'+pack.name+'</h3><p>'+pack.blurb+'</p></div></div>';
     if(feat)h+='<div class="ga-feat"><span class="ga-tag">目玉</span>'+gaCardHTML({kind:'char',key:pack.feature,rarity:3})+'</div>';
     h+='<div class="dbtnrow"><button class="btn primary big" data-g="open"'+(s.energy>=PACK_COST&&!gaBusy?'':' disabled')+'>1パック引く(エナジー '+PACK_COST+')</button><button class="btn" data-g="detail">'+(gaDetail?'詳細を閉じる':'詳細')+'</button>'+(s.energy>=PACK_COST?'':'<span class="ga-lack">あと '+(PACK_COST-s.energy)+' 必要</span>')+'</div>'
-      +(gaDetail?'<div class="ga-detail"><div class="ga-lineup"><div><h4>レア3</h4>'+pack.r3.map(k=>CHAR_BY[k].name).join('・')+(feat?'・<b>'+feat.name+'</b>(目玉)':'')+'</div><div><h4>レア2</h4>'+pack.r2.map(k=>CHAR_BY[k].name).join('・')+'</div><div><h4>レア1・スキル</h4>全種類</div></div><p class="ga-rate">1パック11枚。ランダム10枚は、キャラ約40%・スキル約60%(スキルは全種類が同じ確率)。キャラのレア度は、レア1が70%・レア2が28%・レア3が2%。最後の1枚はキャラ確定で、レア1が54%・レア2が40%・レア3が6%。目玉は、他のレア3の1.2倍出やすい。</p></div>':'')+'</section>';
+      +(gaDetail?'<div class="ga-detail"><div class="ga-lineup"><div><h4>レア3</h4>'+pack.r3.map(k=>CHAR_BY[k].name).join('・')+(feat?'・<b>'+feat.name+'</b>(目玉)':'')+'</div><div><h4>レア2</h4>'+pack.r2.map(k=>CHAR_BY[k].name).join('・')+'</div>'+(pack.r1?'<div><h4>レア1(機械のみ)</h4>'+pack.r1.map(k=>CHAR_BY[k].name).join('・')+'</div><div><h4>スキル</h4>全種類</div>':'<div><h4>レア1・スキル</h4>全種類</div>')+'</div><p class="ga-rate">1パック11枚。ランダム10枚は、キャラ約40%・スキル約60%(スキルは全種類が同じ確率)。キャラのレア度は、レア1が70%・レア2が28%・レア3が2%。最後の1枚はキャラ確定で、レア1が54%・レア2が40%・レア3が6%。目玉は、他のレア3の1.2倍出やすい。</p></div>':'')+'</section>';
     h+='<section class="ga-misc mini"><div><h3>天井</h3><div class="track"><i style="width:'+Math.min(100,s.pity/PITY_N*100)+'%"></i></div><small>'+s.pity+' / '+PITY_N+'パック。たまると好きなカード1枚と交換できます。</small><div class="dbtnrow"><button class="btn" data-g="pity"'+(s.pity>=PITY_N?'':' disabled')+'>好きなカードと交換</button></div></div>';
     h+='<div><h3>余りカードの変換</h3><small>デッキの上限枚数を超えた分が対象です。レア1=1、レア2=3、レア3=10、スキル=1。</small><p class="ga-ex">余り <b>'+ex.count+'</b> 枚 → <b>+'+ex.total+'</b> エナジー</p><div class="dbtnrow"><button class="btn" data-g="conv"'+(ex.count?'':' disabled')+'>すべて変換する</button></div></div></section>';
   }
