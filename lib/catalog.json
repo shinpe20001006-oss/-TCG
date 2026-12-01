@@ -2,7 +2,6 @@
  "p0only": [
   "twinfang",
   "mirror",
-  "autocure",
   "tough"
  ],
  "dist": [
@@ -95,6 +94,14 @@
   "curse": 2,
   "tide": 2,
   "venomblade": 2,
+  "lockgiant": 1,
+  "assault": 2,
+  "mechheavy": 2,
+  "reactor": 2,
+  "calc": 2,
+  "thunder": 2,
+  "extender": 2,
+  "gear": 2,
   "crown": 1,
   "calamity": 1
  },
@@ -184,6 +191,14 @@
   "curse": 2,
   "tide": 2,
   "venomblade": 2,
+  "lockgiant": 3,
+  "assault": 2,
+  "mechheavy": 2,
+  "reactor": 2,
+  "calc": 2,
+  "thunder": 2,
+  "extender": 2,
+  "gear": 2,
   "crown": 4,
   "calamity": 4
  },
@@ -380,6 +395,13 @@
     "retaliator",
     "poisonpriest",
     "autocure",
+    "assault",
+    "mechheavy",
+    "reactor",
+    "calc",
+    "thunder",
+    "extender",
+    "gear",
     "tough"
    ],
    "blurb": "いつでも引ける定番パック。各弾の目玉を除く、ほぼ全種類のカードが出る。目玉はなし。"
@@ -413,7 +435,7 @@
    ],
    "featW": 1.2,
    "live": true,
-   "open": true,
+   "open": false,
    "blurb": "貫く槍が、守りを砕く。攻撃性能の高いカードが多め。"
   },
   {
@@ -622,6 +644,53 @@
    "live": true,
    "open": true,
    "blurb": "どんな状態異常も効かない王。状態異常と全体効果のカードが多め。"
+  },
+  {
+   "id": "p7",
+   "name": "第7弾 鋼鉄の軍勢",
+   "art": [
+    "鋼鉄",
+    "軍勢"
+   ],
+   "feature": "lockgiant",
+   "r3": [
+    "bastion",
+    "ironclad",
+    "plaguelord"
+   ],
+   "r2": [
+    "sniper",
+    "assassin",
+    "drummer",
+    "bombmaker",
+    "sentinel",
+    "blaster",
+    "chaser",
+    "salute",
+    "sealcard",
+    "glacier",
+    "autocure",
+    "assault",
+    "mechheavy",
+    "reactor",
+    "calc",
+    "thunder",
+    "extender",
+    "gear"
+   ],
+   "r1": [
+    "shield",
+    "archer",
+    "bomber",
+    "guardian",
+    "slinger",
+    "ambush",
+    "smith"
+   ],
+   "featW": 1.2,
+   "live": true,
+   "open": true,
+   "blurb": "錠前が、盤面を縛りつける。機械のカードだけが出る、型にはまれば強いパック。"
   }
  ]
 }
